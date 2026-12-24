@@ -18,7 +18,7 @@ gem "omniauth-rails_csrf_protection"
 gem "image_processing", "~> 2.0", ">= 2.0.3"
 gem "ruby-vips", "~> 2.2", require: false # needs the libvips system library; image_processing loads it when used
 gem "tailwindcss-rails"
-gem "aws-sdk-s3", require: false
+gem "google-cloud-storage", "~> 1.11", require: false
 gem "dotenv-rails", groups: [:development, :test]
 
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]

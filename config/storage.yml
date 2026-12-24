@@ -6,26 +6,22 @@ local:
   service: Disk
   root: <%= Rails.root.join("storage") %>
 
-# Used in production when S3_BUCKET is set. S3_ENDPOINT is only for S3-compatible
-# services such as Cloudflare R2.
-amazon:
-  service: S3
-  access_key_id: <%= ENV["AWS_ACCESS_KEY_ID"] %>
-  secret_access_key: <%= ENV["AWS_SECRET_ACCESS_KEY"] %>
-  region: <%= ENV.fetch("AWS_REGION", "us-east-1") %>
-  bucket: <%= ENV["S3_BUCKET"] %>
-<% if ENV["S3_ENDPOINT"].present? %>
-  endpoint: <%= ENV["S3_ENDPOINT"] %>
+# Used in production when GCS_BUCKET is set, which makes the other three required.
+# They come from the JSON key of a service account that can manage objects in the
+# bucket. The private key's line breaks may be real or written as \n.
+google:
+  service: GCS
+  bucket: <%= ENV["GCS_BUCKET"] %>
+<% if ENV["GCS_BUCKET"].present? %>
+  project: <%= ENV.fetch("GCS_PROJECT_ID").to_json %>
+  credentials:
+    type: service_account
+    project_id: <%= ENV.fetch("GCS_PROJECT_ID").to_json %>
+    client_email: <%= ENV.fetch("GCS_CLIENT_EMAIL").to_json %>
+    private_key: <%= ENV.fetch("GCS_PRIVATE_KEY").gsub("\\n", "\n").to_json %>
 <% end %>
-
-# Remember not to checkin your GCS keyfile to a repository
-# google:
-#   service: GCS
-#   project: your_project
-#   credentials: <%= Rails.root.join("path/to/gcs.keyfile") %>
-#   bucket: your_own_bucket-<%= Rails.env %>
 
 # mirror:
 #   service: Mirror
 #   primary: local
-#   mirrors: [ amazon, google, microsoft ]
+#   mirrors: [ google ]

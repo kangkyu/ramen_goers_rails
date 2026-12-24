@@ -9,9 +9,9 @@ Rails.application.configure do
 
   config.cache_store = :memory_store, { size: 64.megabytes }
 
-  # Without S3, photos go to the local disk, which must be a persistent volume.
-  # Heroku has none: uploads there are lost on every restart, so set S3_BUCKET.
-  config.active_storage.service = ENV["S3_BUCKET"].present? ? :amazon : :local
+  # Without a bucket, photos go to the local disk, which must be a persistent volume.
+  # Heroku has none: uploads there are lost on every restart, so set GCS_BUCKET.
+  config.active_storage.service = ENV["GCS_BUCKET"].present? ? :google : :local
 
   config.public_file_server.enabled = ENV["RAILS_SERVE_STATIC_FILES"].present?
 
