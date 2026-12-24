@@ -40,7 +40,7 @@ end
 group :development do
   gem "web-console"
   gem "rack-mini-profiler"
-  gem "listen", "~> 3.3"
+  gem "listen", "~> 3.10"
 end
 
 group :production do
