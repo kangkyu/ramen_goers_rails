@@ -27,64 +27,6 @@
       </div>
     </div>
 
-    <% if @rankings.length >= 3 %>
-      <section class="mb-12">
-        <h2 class="text-center mb-8 text-2xl">🏆 Champions Podium</h2>
-        <div class="flex justify-center items-end gap-5 mb-24">
-          <!-- 2nd Place -->
-          <div class="flex-1 max-w-[300px] bg-white rounded-lg overflow-hidden shadow-lg order-1 translate-y-10">
-            <div class="w-full h-52 overflow-hidden border-b-[3px] border-gray-400">
-              <% if (source = photo_source(@rankings[1].restaurant)) %>
-                <%= image_tag source, alt: @rankings[1].restaurant.name, loading: "lazy", class: "w-full h-full object-cover" %>
-              <% else %>
-                <div class="w-full h-full bg-gradient-to-br from-primary to-accent"></div>
-              <% end %>
-            </div>
-            <div class="p-5 text-center">
-              <span class="text-3xl block mb-2">🥈</span>
-              <h3 class="mb-1"><%= link_to @rankings[1].restaurant.name, @rankings[1].restaurant, class: "hover:underline" %></h3>
-              <p class="text-muted-foreground text-xs mb-2"><%= @rankings[1].restaurant.cuisine %></p>
-              <p class="font-bold text-primary"><%= pluralize(@rankings[1].total_visits, "visit") %></p>
-            </div>
-          </div>
-
-          <!-- 1st Place -->
-          <div class="flex-1 max-w-[300px] bg-white rounded-lg overflow-hidden shadow-lg order-2">
-            <div class="w-full h-60 overflow-hidden border-b-[3px] border-yellow-400">
-              <% if (source = photo_source(@rankings[0].restaurant)) %>
-                <%= image_tag source, alt: @rankings[0].restaurant.name, loading: "lazy", class: "w-full h-full object-cover" %>
-              <% else %>
-                <div class="w-full h-full bg-gradient-to-br from-primary to-accent"></div>
-              <% end %>
-            </div>
-            <div class="p-5 text-center">
-              <span class="text-3xl block mb-2">👑</span>
-              <h3 class="mb-1"><%= link_to @rankings[0].restaurant.name, @rankings[0].restaurant, class: "hover:underline" %></h3>
-              <p class="text-muted-foreground text-xs mb-2"><%= @rankings[0].restaurant.cuisine %></p>
-              <p class="font-bold text-primary"><%= pluralize(@rankings[0].total_visits, "visit") %></p>
-            </div>
-          </div>
-
-          <!-- 3rd Place -->
-          <div class="flex-1 max-w-[300px] bg-white rounded-lg overflow-hidden shadow-lg order-3 translate-y-10">
-            <div class="w-full h-40 overflow-hidden border-b-[3px] border-amber-700">
-              <% if (source = photo_source(@rankings[2].restaurant)) %>
-                <%= image_tag source, alt: @rankings[2].restaurant.name, loading: "lazy", class: "w-full h-full object-cover" %>
-              <% else %>
-                <div class="w-full h-full bg-gradient-to-br from-primary to-accent"></div>
-              <% end %>
-            </div>
-            <div class="p-5 text-center">
-              <span class="text-3xl block mb-2">🥉</span>
-              <h3 class="mb-1"><%= link_to @rankings[2].restaurant.name, @rankings[2].restaurant, class: "hover:underline" %></h3>
-              <p class="text-muted-foreground text-xs mb-2"><%= @rankings[2].restaurant.cuisine %></p>
-              <p class="font-bold text-primary"><%= pluralize(@rankings[2].total_visits, "visit") %></p>
-            </div>
-          </div>
-        </div>
-      </section>
-    <% end %>
-
     <section class="mb-10">
       <h2 class="text-2xl mb-5">Complete Rankings</h2>
       <div class="flex flex-col gap-4">

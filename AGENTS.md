@@ -1,163 +1,63 @@
-# Fusion Starter
+# Ramen Goers
 
-A production-ready full-stack React application template with integrated Express server, featuring React Router 6 SPA mode, TypeScript, Vitest, Zod and modern tooling.
-
-While the starter comes with a express server, only create endpoint when strictly neccesary, for example to encapsulate logic that must leave in the server, such as private keys handling, or certain DB operations, db...
+A Rails app for finding ramen restaurants, checking in to them, and ranking them by visits. See `README.md` for setup, environment variables and deployment.
 
 ## Tech Stack
 
-- **Frontend**: React 18 + React Router 6 (spa) + TypeScript + Vite + TailwindCSS 3
-- **Backend**: Express server integrated with Vite dev server
-- **Testing**: Vitest
-- **UI**: Radix UI + TailwindCSS 3 + Lucide React icons
+- Ruby 3.4, Rails 8.1, PostgreSQL
+- Server-rendered ERB with Hotwire (Turbo and Stimulus)
+- JavaScript through importmap, Tailwind CSS 4 through `tailwindcss-rails`, assets through Propshaft
+- Active Storage for photos: local disk in development, Google Cloud Storage in production when `GCS_BUCKET` is set
+- Minitest with fixtures
 
-## Project Structure
+There is no Node toolchain: no `package.json`, bundler or React. Don't add one. Add JavaScript libraries with `bin/importmap pin <name>`.
 
-```
-client/                   # React SPA frontend
-├── pages/                # Route components (Index.tsx = home)
-├── components/ui/        # Pre-built UI component library
-├── App.tsx                # App entry point and with SPA routing setup
-└── global.css            # TailwindCSS 3 theming and global styles
-
-server/                   # Express API backend
-├── index.ts              # Main server setup (express config + routes)
-└── routes/               # API handlers
-
-shared/                   # Types used by both client & server
-└── api.ts                # Example of how to share api interfaces
-```
-
-## Key Features
-
-## SPA Routing System
-
-The routing system is powered by React Router 6:
-
-- `client/pages/Index.tsx` represents the home page.
-- Routes are defined in `client/App.tsx` using the `react-router-dom` import
-- Route files are located in the `client/pages/` directory
-
-For example, routes can be defined with:
-
-```typescript
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-
-<Routes>
-  <Route path="/" element={<Index />} />
-  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-  <Route path="*" element={<NotFound />} />
-</Routes>;
-```
-
-### Styling System
-
-- **Primary**: TailwindCSS 3 utility classes
-- **Theme and design tokens**: Configure in `client/global.css` 
-- **UI components**: Pre-built library in `client/components/ui/`
-- **Utility**: `cn()` function combines `clsx` + `tailwind-merge` for conditional classes
-
-```typescript
-// cn utility usage
-className={cn(
-  "base-classes",
-  { "conditional-class": condition },
-  props.className  // User overrides
-)}
-```
-
-### Express Server Integration
-
-- **Development**: Single port (8080) for both frontend/backend
-- **Hot reload**: Both client and server code
-- **API endpoints**: Prefixed with `/api/`
-
-#### Example API Routes
-- `GET /api/ping` - Simple ping api
-- `GET /api/demo` - Demo endpoint  
-
-### Shared Types
-Import consistent types in both client and server:
-```typescript
-import { DemoResponse } from '@shared/api';
-```
-
-Path aliases:
-- `@shared/*` - Shared folder
-- `@/*` - Client folder
-
-## Development Commands
+## Commands
 
 ```bash
-npm run dev        # Start dev server (client + server)
-npm run build      # Production build
-npm run start      # Start production server
-npm run typecheck  # TypeScript validation
-npm test          # Run Vitest tests
+bin/dev                         # Rails server and Tailwind watcher, port 3000
+bin/rails test                  # Tests
+bin/rails test test/models/restaurant_test.rb   # One file
+bin/rubocop                     # Ruby style
+bin/brakeman --no-pager         # Security scan
+bin/rails tailwindcss:build     # Build the CSS once
+bin/ci                          # Setup, style, security scans and all tests
 ```
 
-## Adding Features
+## Where Things Are
 
-### Add new colors to the theme
+- `app/controllers/pages_controller.rb`: landing page
+- `app/controllers/sessions_controller.rb`: sign-up, login, Google sign-in and logout
+- `app/models/photo_upload.rb`: checks and re-encodes uploaded photos
+- `app/helpers/application_helper.rb`: `photo_source` and `external_link`
+- `app/javascript/controllers/`: Stimulus controllers
+- `app/assets/tailwind/application.css`: theme colors and shared classes
+- `app/assets/builds/`: generated CSS, ignored by git; don't edit
 
-Open `client/global.css` and `tailwind.config.ts` and add new tailwind colors.
+## Conventions
 
-### New API Route
-1. **Optional**: Create a shared interface in `shared/api.ts`:
-```typescript
-export interface MyRouteResponse {
-  message: string;
-  // Add other response properties here
-}
-```
+### Views
 
-2. Create a new route handler in `server/routes/my-route.ts`:
-```typescript
-import { RequestHandler } from "express";
-import { MyRouteResponse } from "@shared/api"; // Optional: for type safety
+- Style with Tailwind utilities in the ERB. Reuse the shared classes `btn-primary`, `btn-outline`, `field` and `ramen-card`.
+- Theme colors are defined in the `@theme` block of `app/assets/tailwind/application.css`. There is no `tailwind.config` file.
+- Write class names out in full; Tailwind can't find names assembled from pieces.
+- Move repeated or long markup into partials.
+- Prefer plain links and forms with Turbo. Use a small Stimulus controller only when the page needs one.
+- Re-render an invalid form with `status: :unprocessable_entity`, which Turbo requires.
 
-export const handleMyRoute: RequestHandler = (req, res) => {
-  const response: MyRouteResponse = {
-    message: 'Hello from my endpoint!'
-  };
-  res.json(response);
-};
-```
+### Data
 
-3. Register the route in `server/index.ts`:
-```typescript
-import { handleMyRoute } from "./routes/my-route";
+- Change the schema with migrations; don't edit `db/schema.rb` by hand.
+- Preload photos when listing restaurants, with `with_attached_photo`.
+- Use `Restaurant.by_visits` for rankings. It loads the visit counts in the same query and leaves out restaurants with no visits.
 
-// Add to the createServer function:
-app.get("/api/my-endpoint", handleMyRoute);
-```
+### Safety
 
-4. Use in React components with type safety:
-```typescript
-import { MyRouteResponse } from '@shared/api'; // Optional: for type safety
+- Guard actions that need an account with `before_action :require_login`. Look up a user's own records through `current_user`, such as `current_user.visits.find(...)`.
+- Save uploaded photos through `Restaurant#photo_upload=`, never by attaching the original file. `PhotoUpload` re-encodes them, which strips location data.
+- Render links that users submit with `external_link`, which only allows `http` and `https`.
+- Don't link a Google sign-in to an existing password account by email. Sign-up doesn't verify emails, so that could hand over someone's account.
 
-const response = await fetch('/api/my-endpoint');
-const data: MyRouteResponse = await response.json();
-```
+## Tests
 
-### New Page Route
-1. Create component in `client/pages/MyPage.tsx`
-2. Add route in `client/App.tsx`:
-```typescript
-<Route path="/my-page" element={<MyPage />} />
-```
-
-## Production Deployment
-
-- **Standard**: `npm run build` + `npm start`
-- **Binary**: Self-contained executables (Linux, macOS, Windows)
-- **Cloud Deployment**: Use either Netlify or Vercel via their MCP integrations for easy deployment. Both providers work well with this starter template.
-
-## Architecture Notes
-
-- Single-port development with Vite + Express integration
-- TypeScript throughout (client, server, shared)
-- Full hot reload for rapid development
-- Production-ready with multiple deployment options
-- Comprehensive UI component library included
-- Type-safe API communication via shared interfaces
+Add or update tests when behavior changes. Request tests are in `test/integration/`, and model tests are in `test/models/`. Photo tests need the `libvips` system library.
