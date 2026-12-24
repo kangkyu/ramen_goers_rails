@@ -104,10 +104,6 @@ GEM
     declarative (0.0.20)
     digest-crc (0.7.0)
       rake (>= 12.0.0, < 14.0.0)
-    dotenv (3.2.0)
-    dotenv-rails (3.2.0)
-      dotenv (= 3.2.0)
-      railties (>= 6.1)
     drb (2.2.3)
     erb (6.1.0)
     erubi (1.13.1)
@@ -469,7 +465,6 @@ DEPENDENCIES
   brakeman
   bundler-audit
   debug
-  dotenv-rails
   google-cloud-storage (~> 1.11)
   image_processing (~> 2.0, >= 2.0.3)
   importmap-rails

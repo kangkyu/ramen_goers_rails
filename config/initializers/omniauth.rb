@@ -1,4 +1,4 @@
-# Google sign-in is offered only when these are set; see .env.example
+# Google sign-in is offered only when these are set; see the README
 Rails.application.config.x.google_sign_in =
   ENV["GOOGLE_CLIENT_ID"].present? && ENV["GOOGLE_CLIENT_SECRET"].present?
 
