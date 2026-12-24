@@ -46,11 +46,7 @@
             </div>
 
             <div class="flex-shrink-0 w-16 h-16 rounded-md overflow-hidden">
-              <% if (source = photo_source(ranking.restaurant)) %>
-                <%= image_tag source, alt: ranking.restaurant.name, loading: "lazy", class: "w-full h-full object-cover" %>
-              <% else %>
-                <div class="w-full h-full bg-gradient-to-br from-primary to-accent"></div>
-              <% end %>
+              <%= restaurant_photo ranking.restaurant, class: "w-full h-full object-cover" %>
             </div>
 
             <div class="flex-1">
