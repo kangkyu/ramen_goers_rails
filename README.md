@@ -35,6 +35,12 @@ from an OAuth client in the Google Cloud console. Add
 `http://localhost:3000/auth/google_oauth2/callback` as an authorized redirect URI.
 Without these, the Google button is hidden.
 
+### Photo uploads
+
+Uploads need the `libvips` system library (`brew install vips` on a Mac). In
+production, set `S3_BUCKET` and the AWS variables in `.env.example`, unless the
+server has a persistent disk. Heroku does not.
+
 ### Local Development
 
 1. **Clone and setup**

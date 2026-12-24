@@ -10,7 +10,15 @@ module ActiveSupport
     # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
     fixtures :all
 
-    # Add more helper methods to be used by all tests here...
+    # A real image file; the block can edit its metadata
+    def photo_file(width: 40, height: 30, format: "jpg", &block)
+      require "vips"
+      image = Vips::Image.black(width, height, bands: 3).copy(interpretation: :srgb)
+      image = image.mutate(&block) if block
+      file = Tempfile.new([ "photo", ".#{format}" ])
+      image.write_to_file(file.path)
+      file
+    end
   end
 end
 

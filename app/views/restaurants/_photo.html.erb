@@ -1,5 +1,5 @@
 <div class="<%= local_assigns.fetch(:height, "h-48") %> bg-gradient-to-r from-primary/20 to-accent/20 overflow-hidden">
-  <% if restaurant.image.present? %>
-    <img src="<%= restaurant.image %>" alt="<%= restaurant.name %>" loading="lazy" class="w-full h-full object-cover">
+  <% if (source = photo_source(restaurant)) %>
+    <%= image_tag source, alt: restaurant.name, loading: "lazy", class: "w-full h-full object-cover" %>
   <% end %>
 </div>

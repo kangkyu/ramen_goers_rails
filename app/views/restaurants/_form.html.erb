@@ -25,8 +25,19 @@
     <%= form.label :phone, class: "text-sm font-medium" %>
     <%= form.telephone_field :phone, class: "field mt-1" %>
   </div>
+  <div>
+    <%= form.label :photo_upload, "Photo (JPEG, PNG or WebP, up to 10 MB)", class: "text-sm font-medium" %>
+    <%# Not restaurant.photo: after a failed save that can be an upload that was never stored %>
+    <% if restaurant.photo_attachment&.persisted? %>
+      <div class="flex items-center gap-4 my-2">
+        <%= image_tag url_for(restaurant.photo_attachment), alt: "Current photo", class: "h-20 w-28 object-cover rounded-lg" %>
+        <label class="text-sm flex items-center gap-2"><%= form.check_box :remove_photo %> Remove photo</label>
+      </div>
+    <% end %>
+    <%= form.file_field :photo_upload, accept: PhotoUpload::CONTENT_TYPES.join(","), class: "field mt-1" %>
+  </div>
   <% { website: [ "Website", "https://..." ],
-       image: [ "Photo link", "https://..." ],
+       image: [ "Photo link (used when no photo is uploaded)", "https://..." ],
        google_maps_url: [ "Google Maps link", "https://maps.app.goo.gl/..." ],
        yelp_url: [ "Yelp link", "https://www.yelp.com/biz/..." ] }.each do |field, (label, placeholder)| %>
     <div>

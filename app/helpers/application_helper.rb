@@ -1,4 +1,9 @@
 module ApplicationHelper
+  # An uploaded photo wins over a photo link
+  def photo_source(restaurant)
+    restaurant.photo.attached? ? url_for(restaurant.photo) : restaurant.image.presence
+  end
+
   # Links people submit are validated when saved. Checking again here means a
   # "javascript:" URL is never rendered, however it got into the database.
   def external_link(label, url)
