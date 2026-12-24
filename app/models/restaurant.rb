@@ -4,6 +4,9 @@ class Restaurant < ApplicationRecord
 
   has_many :visits, dependent: :destroy
   has_many :users, through: :visits
+  has_one_attached :photo
+
+  attribute :remove_photo, :boolean, default: false
 
   normalizes :name, :address, with: ->(value) { value.strip }
   normalizes :cuisine, :phone, :price_level, *LINKS, with: ->(value) { value.strip.presence }
@@ -16,6 +19,9 @@ class Restaurant < ApplicationRecord
   validates(*LINKS, length: { maximum: 2000 }, http_url: true, allow_nil: true)
   validates :opening_hours, length: { maximum: 20, message: "can have at most 20 lines" }
   validate :not_already_listed, on: :create
+  validate { errors.add(:photo, @photo_error) if @photo_error }
+
+  before_validation { self.photo = nil if remove_photo && !attachment_changes.key?("photo") }
 
   scope :by_visits, -> {
     joins(:visits)
@@ -35,6 +41,14 @@ class Restaurant < ApplicationRecord
 
   def last_visit_date
     visits.maximum(:visit_date)
+  end
+
+  def photo_upload=(file)
+    return if file.blank?
+
+    upload = PhotoUpload.new(file)
+    @photo_error = upload.error
+    self.photo = upload.attachable unless @photo_error
   end
 
   # Edited in the form as one line per day

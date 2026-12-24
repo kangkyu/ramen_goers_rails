@@ -6,22 +6,22 @@ local:
   service: Disk
   root: <%= Rails.root.join("storage") %>
 
-# Use bin/rails credentials:edit to set the AWS secrets (as aws:access_key_id|secret_access_key)
-# amazon:
-#   service: S3
-#   access_key_id: <%= Rails.application.credentials.dig(:aws, :access_key_id) %>
-#   secret_access_key: <%= Rails.application.credentials.dig(:aws, :secret_access_key) %>
-#   region: us-east-1
-#   bucket: your_own_bucket-<%= Rails.env %>
-
-# Remember not to checkin your GCS keyfile to a repository
-# google:
-#   service: GCS
-#   project: your_project
-#   credentials: <%= Rails.root.join("path/to/gcs.keyfile") %>
-#   bucket: your_own_bucket-<%= Rails.env %>
+# Used in production when GCS_BUCKET is set, which makes the other three required.
+# They come from the JSON key of a service account that can manage objects in the
+# bucket. The private key's line breaks may be real or written as \n.
+google:
+  service: GCS
+  bucket: <%= ENV["GCS_BUCKET"] %>
+<% if ENV["GCS_BUCKET"].present? %>
+  project: <%= ENV.fetch("GCS_PROJECT_ID").to_json %>
+  credentials:
+    type: service_account
+    project_id: <%= ENV.fetch("GCS_PROJECT_ID").to_json %>
+    client_email: <%= ENV.fetch("GCS_CLIENT_EMAIL").to_json %>
+    private_key: <%= ENV.fetch("GCS_PRIVATE_KEY").gsub("\\n", "\n").to_json %>
+<% end %>
 
 # mirror:
 #   service: Mirror
 #   primary: local
-#   mirrors: [ amazon, google, microsoft ]
+#   mirrors: [ google ]

@@ -39,7 +39,8 @@ class RestaurantsController < ApplicationController
   def restaurant_params
     params.require(:restaurant).permit(
       :name, :address, :cuisine, :phone, :website, :image,
-      :google_maps_url, :yelp_url, :price_level, :opening_hours_text
+      :google_maps_url, :yelp_url, :price_level, :opening_hours_text,
+      :photo_upload, :remove_photo
     )
   end
 end

@@ -85,6 +85,9 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Install libvips for photo uploads
+        run: sudo apt-get update -qq && sudo apt-get install --no-install-recommends -y libvips42
+
       - name: Run tests
         env:
           RAILS_ENV: test
@@ -110,6 +113,9 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
+
+      - name: Install libvips for photo uploads
+        run: sudo apt-get update -qq && sudo apt-get install --no-install-recommends -y libvips42
 
       - name: Run System Tests
         env:

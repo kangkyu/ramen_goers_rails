@@ -23,4 +23,6 @@ Rails.application.configure do
   config.log_level = :debug
 
   config.active_record.migration_error = :page_load
+
+  config.active_storage.service = :local
 end

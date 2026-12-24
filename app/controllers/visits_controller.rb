@@ -2,7 +2,7 @@ class VisitsController < ApplicationController
   before_action :require_login
 
   def index
-    @visit_stats = current_user.visits.includes(:restaurant).group_by(&:restaurant).map do |restaurant, visits|
+    @visit_stats = current_user.visits.includes(restaurant: { photo_attachment: :blob }).group_by(&:restaurant).map do |restaurant, visits|
       {
         restaurant: restaurant,
         visit_count: visits.count,

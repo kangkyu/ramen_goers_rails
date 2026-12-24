@@ -30,10 +30,26 @@ A full-stack Ruby on Rails application for tracking ramen restaurant visits with
 
 ### Google sign-in (optional)
 
-Copy `.env.example` to `.env` and set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`
+Set the environment variables `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`
 from an OAuth client in the Google Cloud console. Add
 `http://localhost:3000/auth/google_oauth2/callback` as an authorized redirect URI.
 Without these, the Google button is hidden.
+
+### Photo uploads
+
+Uploads need the `libvips` system library (`brew install vips` on a Mac). In
+production, set the `GCS_` variables below, unless the
+server has a persistent disk. Heroku does not.
+
+In production, `DATABASE_URL` and `SECRET_KEY_BASE` are also required. The `GCS_`
+variables are:
+
+| Variable | Value |
+|---|---|
+| `GCS_BUCKET` | Bucket name; setting it makes the other three required |
+| `GCS_PROJECT_ID` | `project_id` from the service account's JSON key |
+| `GCS_CLIENT_EMAIL` | `client_email` from the JSON key |
+| `GCS_PRIVATE_KEY` | `private_key` from the JSON key; line breaks may be real or `\n` |
 
 ### Local Development
 

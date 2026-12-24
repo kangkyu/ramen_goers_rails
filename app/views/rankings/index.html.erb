@@ -34,8 +34,8 @@
           <!-- 2nd Place -->
           <div class="flex-1 max-w-[300px] bg-white rounded-lg overflow-hidden shadow-lg order-1 translate-y-10">
             <div class="w-full h-52 overflow-hidden border-b-[3px] border-gray-400">
-              <% if @rankings[1].restaurant.image.present? %>
-                <img src="<%= @rankings[1].restaurant.image %>" alt="<%= @rankings[1].restaurant.name %>" class="w-full h-full object-cover">
+              <% if (source = photo_source(@rankings[1].restaurant)) %>
+                <%= image_tag source, alt: @rankings[1].restaurant.name, loading: "lazy", class: "w-full h-full object-cover" %>
               <% else %>
                 <div class="w-full h-full bg-gradient-to-br from-primary to-accent"></div>
               <% end %>
@@ -51,8 +51,8 @@
           <!-- 1st Place -->
           <div class="flex-1 max-w-[300px] bg-white rounded-lg overflow-hidden shadow-lg order-2">
             <div class="w-full h-60 overflow-hidden border-b-[3px] border-yellow-400">
-              <% if @rankings[0].restaurant.image.present? %>
-                <img src="<%= @rankings[0].restaurant.image %>" alt="<%= @rankings[0].restaurant.name %>" class="w-full h-full object-cover">
+              <% if (source = photo_source(@rankings[0].restaurant)) %>
+                <%= image_tag source, alt: @rankings[0].restaurant.name, loading: "lazy", class: "w-full h-full object-cover" %>
               <% else %>
                 <div class="w-full h-full bg-gradient-to-br from-primary to-accent"></div>
               <% end %>
@@ -68,8 +68,8 @@
           <!-- 3rd Place -->
           <div class="flex-1 max-w-[300px] bg-white rounded-lg overflow-hidden shadow-lg order-3 translate-y-10">
             <div class="w-full h-40 overflow-hidden border-b-[3px] border-amber-700">
-              <% if @rankings[2].restaurant.image.present? %>
-                <img src="<%= @rankings[2].restaurant.image %>" alt="<%= @rankings[2].restaurant.name %>" class="w-full h-full object-cover">
+              <% if (source = photo_source(@rankings[2].restaurant)) %>
+                <%= image_tag source, alt: @rankings[2].restaurant.name, loading: "lazy", class: "w-full h-full object-cover" %>
               <% else %>
                 <div class="w-full h-full bg-gradient-to-br from-primary to-accent"></div>
               <% end %>
@@ -104,8 +104,8 @@
             </div>
 
             <div class="flex-shrink-0 w-16 h-16 rounded-md overflow-hidden">
-              <% if ranking.restaurant.image.present? %>
-                <img src="<%= ranking.restaurant.image %>" alt="<%= ranking.restaurant.name %>" class="w-full h-full object-cover">
+              <% if (source = photo_source(ranking.restaurant)) %>
+                <%= image_tag source, alt: ranking.restaurant.name, loading: "lazy", class: "w-full h-full object-cover" %>
               <% else %>
                 <div class="w-full h-full bg-gradient-to-br from-primary to-accent"></div>
               <% end %>

@@ -45,8 +45,8 @@
         <% @visit_stats.each do |stat| %>
           <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
             <div class="relative h-52 overflow-hidden">
-              <% if stat[:restaurant].image.present? %>
-                <img src="<%= stat[:restaurant].image %>" alt="<%= stat[:restaurant].name %>" class="w-full h-full object-cover hover:scale-105 transition-transform">
+              <% if (source = photo_source(stat[:restaurant])) %>
+                <%= image_tag source, alt: stat[:restaurant].name, loading: "lazy", class: "w-full h-full object-cover hover:scale-105 transition-transform" %>
               <% else %>
                 <div class="w-full h-full bg-gradient-to-br from-primary to-accent"></div>
               <% end %>
