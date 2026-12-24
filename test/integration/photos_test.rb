@@ -25,6 +25,20 @@ class PhotosTest < ActionDispatch::IntegrationTest
     assert_shown "https://example.com/link.jpg"
   end
 
+  test "a placeholder is shown everywhere when there is no photo" do
+    log_in
+    Restaurant.update_all(image: nil)
+    [ root_path, rankings_path, my_visits_path, restaurant_path(@restaurant) ].each do |path|
+      get path
+      assert_select "img[src*='ramen-placeholder']", { minimum: 1 }, "no placeholder on #{path}"
+    end
+  end
+
+  test "a photo carries the placeholder to use if it fails to load" do
+    get restaurant_path(@restaurant)
+    assert_select "img[alt='Ippudo'][data-controller=photo][data-photo-placeholder-value*='ramen-placeholder']"
+  end
+
   test "a new photo wins when remove is ticked too" do
     log_in
     @restaurant.update!(photo_upload: photo_file)

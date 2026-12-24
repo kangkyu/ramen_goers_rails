@@ -29,7 +29,7 @@ bin/ci                          # Setup, style, security scans and all tests
 - `app/controllers/pages_controller.rb`: landing page
 - `app/controllers/sessions_controller.rb`: sign-up, login, Google sign-in and logout
 - `app/models/photo_upload.rb`: checks and re-encodes uploaded photos
-- `app/helpers/application_helper.rb`: `photo_source` and `external_link`
+- `app/helpers/application_helper.rb`: `restaurant_photo` and `external_link`
 - `app/javascript/controllers/`: Stimulus controllers
 - `app/assets/tailwind/application.css`: theme colors and shared classes
 - `app/assets/builds/`: generated CSS, ignored by git; don't edit
@@ -48,6 +48,7 @@ bin/ci                          # Setup, style, security scans and all tests
 ### Data
 
 - Change the schema with migrations; don't edit `db/schema.rb` by hand.
+- Show restaurant photos with `restaurant_photo`, which falls back to a placeholder when a photo is missing or its link is broken.
 - Preload photos when listing restaurants, with `with_attached_photo`.
 - Use `Restaurant.by_visits` for rankings. It loads the visit counts in the same query and leaves out restaurants with no visits.
 
