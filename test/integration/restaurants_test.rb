@@ -23,6 +23,9 @@ class RestaurantsTest < ActionDispatch::IntegrationTest
     assert_select "p", /Price: \$\$/
     assert_select "li", "Monday: Closed"
 
+    assert_select "a[href='https://ippudo.example.com'][rel='noopener noreferrer']", "Website"
+    assert_select "a[href='https://www.yelp.com/biz/ippudo']", /View on Yelp/
+
     get restaurant_path(restaurants(:saimi))
     assert_select "p", /No check-ins yet/
   end
