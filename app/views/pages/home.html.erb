@@ -17,35 +17,6 @@
   </div>
 </div>
 
-<% if @top_rankings.any? %>
-  <section class="mb-12">
-    <div class="flex items-center justify-between gap-4 mb-6">
-      <div>
-        <h2 class="text-2xl mb-2">🏆 Top Ramen Spots</h2>
-        <p class="text-muted-foreground">Most visited restaurants</p>
-      </div>
-      <%= link_to "View All Rankings", rankings_path, class: "btn-outline" %>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <% @top_rankings.each_with_index do |restaurant, index| %>
-        <div class="ramen-card relative">
-          <span class="absolute top-4 left-4 px-2.5 py-0.5 rounded-full text-xs font-semibold text-white <%= %w[bg-yellow-500 bg-gray-400 bg-amber-600][index] %>">#<%= index + 1 %></span>
-          <%= render "restaurants/photo", restaurant: restaurant %>
-          <div class="p-4">
-            <h3 class="text-lg mb-1"><%= link_to restaurant.name, restaurant, class: "hover:underline" %></h3>
-            <p class="text-sm text-muted-foreground mb-3"><%= restaurant.address %></p>
-            <div class="flex justify-between text-sm">
-              <span>✓ <%= pluralize(restaurant.total_visits, "visit") %></span>
-              <span>👥 <%= pluralize(restaurant.unique_visitors, "user") %></span>
-            </div>
-          </div>
-        </div>
-      <% end %>
-    </div>
-  </section>
-<% end %>
-
 <section>
   <div class="flex items-center justify-between gap-4 mb-6">
     <h2 class="text-2xl">🍜 Check In to a Restaurant</h2>
