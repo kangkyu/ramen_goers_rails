@@ -5,7 +5,7 @@ ruby "3.4.13"
 
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 gem "pg", "~> 1.5"
-gem "puma", "~> 7.2", ">= 7.2.3"
+gem "puma", "~> 8.2"
 gem "bootsnap", require: false
 gem "importmap-rails"
 gem "turbo-rails"
