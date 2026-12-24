@@ -1,0 +1,20 @@
+<div data-controller="dialog">
+  <button type="button" class="btn-primary w-full" data-action="dialog#open">✓ Check In</button>
+
+  <dialog data-dialog-target="dialog" data-action="click->dialog#closeOnBackdrop" aria-label="Check in to <%= restaurant.name %>" class="m-auto w-full max-w-lg rounded-lg p-0 backdrop:bg-black/60">
+    <%= form_with url: restaurant_visits_path(restaurant), scope: :visit, class: "p-6 space-y-4" do |form| %>
+      <div>
+        <h2 class="text-lg">Check in to <%= restaurant.name %></h2>
+        <p class="text-sm text-muted-foreground">Record your visit and add any notes about your experience.</p>
+      </div>
+      <div>
+        <%= form.label :notes, "Notes (optional)", for: dom_id(restaurant, :notes), class: "text-sm font-medium" %>
+        <%= form.text_area :notes, id: dom_id(restaurant, :notes), rows: 3, placeholder: "How was the ramen? Any recommendations?", class: "field mt-1" %>
+      </div>
+      <div class="flex gap-2">
+        <%= form.submit "Check In", data: { turbo_submits_with: "Checking In..." }, class: "btn-primary flex-1" %>
+        <button type="button" class="btn-outline" data-action="dialog#close">Cancel</button>
+      </div>
+    <% end %>
+  </dialog>
+</div>

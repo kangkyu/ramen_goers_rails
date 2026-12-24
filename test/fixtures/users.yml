@@ -1,0 +1,9 @@
+ann:
+  name: Ann
+  email: ann@example.com
+  password_digest: <%= BCrypt::Password.create("secret1", cost: 4) %>
+
+bob:
+  name: Bob
+  email: bob@example.com
+  google_uid: "google-bob"

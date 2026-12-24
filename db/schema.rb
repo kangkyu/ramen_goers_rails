@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2024_01_01_000003) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -18,18 +18,27 @@ ActiveRecord::Schema[8.1].define(version: 2024_01_01_000003) do
     t.string "address", null: false
     t.datetime "created_at", null: false
     t.string "cuisine"
+    t.string "google_maps_url"
     t.string "image"
     t.string "name", null: false
+    t.string "opening_hours", default: [], null: false, array: true
+    t.string "phone"
+    t.string "price_level"
     t.datetime "updated_at", null: false
+    t.string "website"
+    t.string "yelp_url"
   end
 
   create_table "users", force: :cascade do |t|
+    t.string "avatar_url"
     t.datetime "created_at", null: false
     t.string "email", null: false
+    t.string "google_uid"
     t.string "name", null: false
-    t.string "password_digest", null: false
+    t.string "password_digest"
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["google_uid"], name: "index_users_on_google_uid", unique: true
   end
 
   create_table "visits", force: :cascade do |t|

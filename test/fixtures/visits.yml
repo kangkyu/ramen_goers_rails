@@ -1,0 +1,14 @@
+ann_first:
+  user: ann
+  restaurant: ippudo
+  visit_date: 2026-12-01 12:00:00
+
+ann_second:
+  user: ann
+  restaurant: ippudo
+  visit_date: 2026-12-11 03:00:00
+
+bob_first:
+  user: bob
+  restaurant: ippudo
+  visit_date: 2026-12-05 12:00:00

@@ -1,5 +1,5 @@
 <div class="max-w-6xl mx-auto py-10 px-5">
-  <div class="text-center mb-10 py-10 px-10 bg-gradient-to-br from-purple-500 to-purple-700 text-white rounded-lg">
+  <div class="text-center mb-10 py-10 px-10 bg-gradient-to-br from-primary to-accent text-white rounded-lg">
     <h1 class="text-4xl mb-2">🏆 Top Ramen Rankings</h1>
     <p class="opacity-90">Discover the most visited ramen restaurants in our community</p>
   </div>
@@ -11,40 +11,40 @@
       <div class="bg-white p-5 rounded-lg shadow-md text-center">
         <span class="text-3xl block mb-2">📈</span>
         <p class="text-2xl font-bold mb-1"><%= total_visits %></p>
-        <p class="text-gray-600 text-xs uppercase">Total Visits</p>
+        <p class="text-muted-foreground text-xs uppercase">Total Visits</p>
       </div>
 
       <div class="bg-white p-5 rounded-lg shadow-md text-center">
         <span class="text-3xl block mb-2">👥</span>
         <p class="text-2xl font-bold mb-1"><%= max_visitors.unique_visitors %></p>
-        <p class="text-gray-600 text-xs uppercase">Top Visitors</p>
+        <p class="text-muted-foreground text-xs uppercase">Top Visitors</p>
       </div>
 
       <div class="bg-white p-5 rounded-lg shadow-md text-center">
         <span class="text-3xl block mb-2">👨‍🍳</span>
         <p class="text-2xl font-bold mb-1"><%= @rankings.first.restaurant.name %></p>
-        <p class="text-gray-600 text-xs uppercase">Current Champion</p>
+        <p class="text-muted-foreground text-xs uppercase">Current Champion</p>
       </div>
     </div>
 
     <% if @rankings.length >= 3 %>
       <section class="mb-12">
         <h2 class="text-center mb-8 text-2xl">🏆 Champions Podium</h2>
-        <div class="flex justify-center items-end gap-5 mb-10">
+        <div class="flex justify-center items-end gap-5 mb-24">
           <!-- 2nd Place -->
           <div class="flex-1 max-w-[300px] bg-white rounded-lg overflow-hidden shadow-lg order-1 translate-y-10">
             <div class="w-full h-52 overflow-hidden border-b-[3px] border-gray-400">
               <% if @rankings[1].restaurant.image.present? %>
                 <img src="<%= @rankings[1].restaurant.image %>" alt="<%= @rankings[1].restaurant.name %>" class="w-full h-full object-cover">
               <% else %>
-                <div class="w-full h-full bg-gradient-to-br from-purple-500 to-purple-700"></div>
+                <div class="w-full h-full bg-gradient-to-br from-primary to-accent"></div>
               <% end %>
             </div>
             <div class="p-5 text-center">
               <span class="text-3xl block mb-2">🥈</span>
-              <h3 class="mb-1"><%= @rankings[1].restaurant.name %></h3>
-              <p class="text-gray-600 text-xs mb-2"><%= @rankings[1].restaurant.cuisine %></p>
-              <p class="font-bold text-purple-600"><%= @rankings[1].total_visits %> visits</p>
+              <h3 class="mb-1"><%= link_to @rankings[1].restaurant.name, @rankings[1].restaurant, class: "hover:underline" %></h3>
+              <p class="text-muted-foreground text-xs mb-2"><%= @rankings[1].restaurant.cuisine %></p>
+              <p class="font-bold text-primary"><%= pluralize(@rankings[1].total_visits, "visit") %></p>
             </div>
           </div>
 
@@ -54,31 +54,31 @@
               <% if @rankings[0].restaurant.image.present? %>
                 <img src="<%= @rankings[0].restaurant.image %>" alt="<%= @rankings[0].restaurant.name %>" class="w-full h-full object-cover">
               <% else %>
-                <div class="w-full h-full bg-gradient-to-br from-purple-500 to-purple-700"></div>
+                <div class="w-full h-full bg-gradient-to-br from-primary to-accent"></div>
               <% end %>
             </div>
             <div class="p-5 text-center">
               <span class="text-3xl block mb-2">👑</span>
-              <h3 class="mb-1"><%= @rankings[0].restaurant.name %></h3>
-              <p class="text-gray-600 text-xs mb-2"><%= @rankings[0].restaurant.cuisine %></p>
-              <p class="font-bold text-purple-600"><%= @rankings[0].total_visits %> visits</p>
+              <h3 class="mb-1"><%= link_to @rankings[0].restaurant.name, @rankings[0].restaurant, class: "hover:underline" %></h3>
+              <p class="text-muted-foreground text-xs mb-2"><%= @rankings[0].restaurant.cuisine %></p>
+              <p class="font-bold text-primary"><%= pluralize(@rankings[0].total_visits, "visit") %></p>
             </div>
           </div>
 
           <!-- 3rd Place -->
-          <div class="flex-1 max-w-[300px] bg-white rounded-lg overflow-hidden shadow-lg order-3 translate-y-20">
+          <div class="flex-1 max-w-[300px] bg-white rounded-lg overflow-hidden shadow-lg order-3 translate-y-10">
             <div class="w-full h-40 overflow-hidden border-b-[3px] border-amber-700">
               <% if @rankings[2].restaurant.image.present? %>
                 <img src="<%= @rankings[2].restaurant.image %>" alt="<%= @rankings[2].restaurant.name %>" class="w-full h-full object-cover">
               <% else %>
-                <div class="w-full h-full bg-gradient-to-br from-purple-500 to-purple-700"></div>
+                <div class="w-full h-full bg-gradient-to-br from-primary to-accent"></div>
               <% end %>
             </div>
             <div class="p-5 text-center">
               <span class="text-3xl block mb-2">🥉</span>
-              <h3 class="mb-1"><%= @rankings[2].restaurant.name %></h3>
-              <p class="text-gray-600 text-xs mb-2"><%= @rankings[2].restaurant.cuisine %></p>
-              <p class="font-bold text-purple-600"><%= @rankings[2].total_visits %> visits</p>
+              <h3 class="mb-1"><%= link_to @rankings[2].restaurant.name, @rankings[2].restaurant, class: "hover:underline" %></h3>
+              <p class="text-muted-foreground text-xs mb-2"><%= @rankings[2].restaurant.cuisine %></p>
+              <p class="font-bold text-primary"><%= pluralize(@rankings[2].total_visits, "visit") %></p>
             </div>
           </div>
         </div>
@@ -107,15 +107,15 @@
               <% if ranking.restaurant.image.present? %>
                 <img src="<%= ranking.restaurant.image %>" alt="<%= ranking.restaurant.name %>" class="w-full h-full object-cover">
               <% else %>
-                <div class="w-full h-full bg-gradient-to-br from-purple-500 to-purple-700"></div>
+                <div class="w-full h-full bg-gradient-to-br from-primary to-accent"></div>
               <% end %>
             </div>
 
             <div class="flex-1">
-              <h3 class="mb-1"><%= ranking.restaurant.name %></h3>
-              <p class="text-gray-600 text-xs mb-2">📍 <%= ranking.restaurant.address %></p>
+              <h3 class="mb-1"><%= link_to ranking.restaurant.name, ranking.restaurant, class: "hover:underline" %></h3>
+              <p class="text-muted-foreground text-xs mb-2">📍 <%= ranking.restaurant.address %></p>
               <% if ranking.restaurant.cuisine.present? %>
-                <span class="inline-block bg-gray-100 py-1 px-2 rounded text-xs"><%= ranking.restaurant.cuisine %></span>
+                <span class="inline-block bg-secondary py-1 px-2 rounded text-xs"><%= ranking.restaurant.cuisine %></span>
               <% end %>
             </div>
 
@@ -123,15 +123,15 @@
               <div class="flex items-center gap-1 text-xs">
                 <span>📈</span>
                 <strong class="text-sm"><%= ranking.total_visits %></strong>
-                <span class="text-gray-600">visits</span>
+                <span class="text-muted-foreground"><%= "visit".pluralize(ranking.total_visits) %></span>
               </div>
               <div class="flex items-center gap-1 text-xs">
                 <span>👥</span>
-                <span class="text-gray-600"><%= ranking.unique_visitors %> visitors</span>
+                <span class="text-muted-foreground"><%= pluralize(ranking.unique_visitors, "visitor") %></span>
               </div>
             </div>
 
-            <a href="<%= restaurant_path(ranking.restaurant) %>" class="inline-flex items-center justify-center px-3 py-1.5 rounded text-xs font-medium border-2 border-purple-500 text-purple-500 hover:bg-purple-500 hover:text-white transition-all">View</a>
+            <a href="<%= restaurant_path(ranking.restaurant) %>" class="inline-flex items-center justify-center px-3 py-1.5 rounded text-xs font-medium border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all">View</a>
           </div>
         <% end %>
       </div>
@@ -139,15 +139,15 @@
 
     <div class="text-center py-10 px-10 bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg">
       <h3 class="text-xl mb-2">Help shape the rankings!</h3>
-      <p class="text-gray-600 mb-5">Check in to your favorite ramen spots and contribute to the community rankings.</p>
-      <a href="<%= root_path %>" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded text-sm font-medium bg-gradient-to-br from-purple-500 to-purple-700 text-white hover:-translate-y-0.5 hover:shadow-lg transition-all">Check In Now</a>
+      <p class="text-muted-foreground mb-5">Check in to your favorite ramen spots and contribute to the community rankings.</p>
+      <a href="<%= root_path %>" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded text-sm font-medium bg-gradient-to-br from-primary to-accent text-white hover:-translate-y-0.5 hover:shadow-lg transition-all">Check In Now</a>
     </div>
   <% else %>
     <div class="text-center py-16 px-5">
       <span class="text-6xl block mb-5">🏆</span>
       <h2 class="text-2xl mb-2">No rankings yet!</h2>
-      <p class="text-gray-600 mb-8">Be the first to check in and start building the community rankings.</p>
-      <a href="<%= root_path %>" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded text-sm font-medium bg-gradient-to-br from-purple-500 to-purple-700 text-white hover:-translate-y-0.5 hover:shadow-lg transition-all">Start Checking In</a>
+      <p class="text-muted-foreground mb-8">Be the first to check in and start building the community rankings.</p>
+      <a href="<%= root_path %>" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded text-sm font-medium bg-gradient-to-br from-primary to-accent text-white hover:-translate-y-0.5 hover:shadow-lg transition-all">Start Checking In</a>
     </div>
   <% end %>
 </div>

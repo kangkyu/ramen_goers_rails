@@ -1,4 +1,4 @@
-import { application } from "./application"
-import CheckinController from "./checkin_controller"
+import { application } from "controllers/application"
+import DialogController from "controllers/dialog_controller"
 
-application.register("checkin", CheckinController)
+application.register("dialog", DialogController)

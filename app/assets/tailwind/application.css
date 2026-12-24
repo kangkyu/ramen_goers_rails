@@ -1,1 +1,36 @@
 @import "tailwindcss";
+
+@theme {
+  --color-background: #fff;
+  --color-foreground: hsl(15 25% 15%);
+  --color-primary: hsl(12 75% 55%); /* warm ramen orange */
+  --color-accent: hsl(25 85% 60%);
+  --color-secondary: hsl(45 30% 95%);
+  --color-muted: hsl(45 20% 96%);
+  --color-muted-foreground: hsl(15 15% 45%);
+  --color-border: hsl(45 25% 88%);
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-primary text-white hover:bg-primary/90 transition-colors cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium border border-border bg-background text-foreground hover:bg-secondary transition-colors cursor-pointer;
+  }
+
+  .field {
+    @apply w-full py-2.5 px-3 border border-border rounded-lg text-sm bg-background;
+  }
+
+  .ramen-card {
+    @apply bg-background border border-border rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden;
+  }
+}

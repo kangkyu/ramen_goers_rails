@@ -18,7 +18,8 @@ module RamenApp
     config.load_defaults 8.1
     config.autoload_lib(ignore: %w[assets tasks])
 
-    config.time_zone = "UTC"
+    # Dates are shown in this zone; the database still stores UTC
+    config.time_zone = "Pacific Time (US & Canada)"
     config.i18n.default_locale = :en
 
     config.session_store :cookie_store, key: "_ramen_app_session"

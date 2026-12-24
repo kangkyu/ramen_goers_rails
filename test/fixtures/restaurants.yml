@@ -1,0 +1,10 @@
+ippudo:
+  name: Ippudo
+  address: 1 Ramen St
+  cuisine: Tonkotsu
+  price_level: $$
+  opening_hours: ["Monday: Closed"]
+
+saimi:
+  name: Menya Saimi
+  address: 2 Noodle Ave

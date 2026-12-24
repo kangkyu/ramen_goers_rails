@@ -13,6 +13,8 @@ gem "stimulus-rails"
 gem "jbuilder"
 gem "redis", "~> 5.0"
 gem "bcrypt", "~> 3.1.7"
+gem "omniauth-google-oauth2"
+gem "omniauth-rails_csrf_protection"
 gem "image_processing", "~> 1.2"
 gem "tailwindcss-rails"
 gem "aws-sdk-s3", require: false

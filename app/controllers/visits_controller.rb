@@ -13,20 +13,15 @@ class VisitsController < ApplicationController
   end
 
   def create
-    @restaurant = Restaurant.find(params[:restaurant_id])
-    @visit = current_user.visits.build(visit_params)
-    @visit.restaurant = @restaurant
+    restaurant = Restaurant.find(params[:restaurant_id])
+    visit = current_user.visits.build(visit_params)
+    visit.restaurant = restaurant
+    visit.visit_date ||= Time.current
 
-    if @visit.save
-      respond_to do |format|
-        format.turbo_stream
-        format.html { redirect_to @restaurant, notice: "Checked in successfully" }
-      end
+    if visit.save
+      redirect_back_or_to restaurant, notice: "Successfully checked in to #{restaurant.name}!"
     else
-      respond_to do |format|
-        format.turbo_stream { render action: "create", status: :unprocessable_entity }
-        format.html { redirect_to @restaurant, alert: "Failed to check in" }
-      end
+      redirect_back_or_to restaurant, alert: "Failed to check in. Please try again."
     end
   end
 

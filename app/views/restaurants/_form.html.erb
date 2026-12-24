@@ -1,0 +1,50 @@
+<%= form_with model: restaurant, class: "space-y-4" do |form| %>
+  <% if restaurant.errors.any? %>
+    <div role="alert" class="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
+      <ul class="list-disc pl-5">
+        <% restaurant.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "Name *", class: "text-sm font-medium" %>
+    <%= form.text_field :name, required: true, class: "field mt-1" %>
+  </div>
+  <div>
+    <%= form.label :address, "Address *", class: "text-sm font-medium" %>
+    <%= form.text_field :address, required: true, class: "field mt-1" %>
+  </div>
+  <div>
+    <%= form.label :cuisine, class: "text-sm font-medium" %>
+    <%= form.text_field :cuisine, placeholder: "Tonkotsu, Shoyu, Miso...", class: "field mt-1" %>
+  </div>
+  <div>
+    <%= form.label :phone, class: "text-sm font-medium" %>
+    <%= form.telephone_field :phone, class: "field mt-1" %>
+  </div>
+  <% { website: [ "Website", "https://..." ],
+       image: [ "Photo link", "https://..." ],
+       google_maps_url: [ "Google Maps link", "https://maps.app.goo.gl/..." ],
+       yelp_url: [ "Yelp link", "https://www.yelp.com/biz/..." ] }.each do |field, (label, placeholder)| %>
+    <div>
+      <%= form.label field, label, class: "text-sm font-medium" %>
+      <%= form.url_field field, placeholder: placeholder, class: "field mt-1" %>
+    </div>
+  <% end %>
+  <div>
+    <%= form.label :price_level, "Price", class: "text-sm font-medium" %>
+    <%= form.select :price_level, Restaurant::PRICE_LEVELS, { include_blank: "Not set" }, class: "field mt-1" %>
+  </div>
+  <div>
+    <%= form.label :opening_hours_text, "Hours (one line per day)", class: "text-sm font-medium" %>
+    <%= form.text_area :opening_hours_text, rows: 7, placeholder: "Monday: 11:00 AM – 10:00 PM\nTuesday: Closed", class: "field mt-1" %>
+  </div>
+
+  <div class="flex gap-2 justify-end">
+    <%= link_to "Cancel", restaurant.persisted? ? restaurant_path(restaurant) : root_path, class: "btn-outline" %>
+    <%= form.submit restaurant.persisted? ? "Save" : "Add Restaurant", class: "btn-primary" %>
+  </div>
+<% end %>

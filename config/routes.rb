@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   get "home", to: "pages#home"
 
-  resources :restaurants, only: [:index, :show] do
+  resources :restaurants, only: [:new, :create, :show, :edit, :update] do
     resources :visits, only: [:create]
   end
 
@@ -14,6 +14,9 @@ Rails.application.routes.draw do
 
   get "login", to: "sessions#login"
   post "login", to: "sessions#authenticate"
+
+  get "auth/google_oauth2/callback", to: "sessions#google"
+  get "auth/failure", to: "sessions#google_failure"
 
   post "logout", to: "sessions#destroy"
   delete "logout", to: "sessions#destroy"

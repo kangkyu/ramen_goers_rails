@@ -1,56 +1,43 @@
-<div class="bg-gradient-to-br from-purple-500 to-purple-700 text-white py-16 px-10 rounded-xl text-center mb-16">
-  <div>
-    <h1 class="text-5xl mb-5">Track Your Ramen Journey</h1>
-    <p class="text-lg max-w-xl mx-auto mb-8 opacity-95">Discover amazing ramen restaurants, check in to your favorites, and see what's trending in the ramen community.</p>
+<div class="text-center mb-12">
+  <div class="bg-gradient-to-br from-primary to-accent text-white rounded-2xl p-8 mb-8">
+    <h1 class="text-4xl md:text-5xl mb-4">Track Your Ramen Journey</h1>
+    <p class="text-xl opacity-90 max-w-2xl mx-auto">Discover amazing ramen restaurants, check in to your favorites, and see what's trending in the ramen community.</p>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
-    <div class="text-center py-8 px-5 bg-white/10 rounded-lg backdrop-blur">
-      <span class="text-4xl block mb-4">📍</span>
-      <h3 class="text-xl mb-2">Check In</h3>
-      <p class="text-sm opacity-90">Record your visits to track your ramen journey</p>
-    </div>
-    <div class="text-center py-8 px-5 bg-white/10 rounded-lg backdrop-blur">
-      <span class="text-4xl block mb-4">📈</span>
-      <h3 class="text-xl mb-2">Track Stats</h3>
-      <p class="text-sm opacity-90">See your visit counts and favorite spots</p>
-    </div>
-    <div class="text-center py-8 px-5 bg-white/10 rounded-lg backdrop-blur">
-      <span class="text-4xl block mb-4">👥</span>
-      <h3 class="text-xl mb-2">Community</h3>
-      <p class="text-sm opacity-90">Discover the most popular ramen spots</p>
-    </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <% [ [ "📍", "Check In", "Record your visits to track your ramen journey" ],
+         [ "📈", "Track Stats", "See your visit counts and favorite spots" ],
+         [ "👥", "Community", "Discover the most popular ramen spots" ] ].each do |icon, title, text| %>
+      <div>
+        <div class="bg-primary/10 rounded-full w-16 h-16 mx-auto mb-3 flex items-center justify-center text-3xl" aria-hidden="true"><%= icon %></div>
+        <h3 class="mb-2"><%= title %></h3>
+        <p class="text-sm text-muted-foreground"><%= text %></p>
+      </div>
+    <% end %>
   </div>
 </div>
 
-<% if @top_rankings.present? %>
-  <section class="mb-10">
-    <div class="flex justify-between items-center flex-wrap gap-5 mb-10">
+<% if @top_rankings.any? %>
+  <section class="mb-12">
+    <div class="flex items-center justify-between gap-4 mb-6">
       <div>
-        <h2 class="text-3xl">🏆 Top Ramen Spots</h2>
-        <p class="text-gray-600">Most visited restaurants this month</p>
+        <h2 class="text-2xl mb-2">🏆 Top Ramen Spots</h2>
+        <p class="text-muted-foreground">Most visited restaurants</p>
       </div>
-      <a href="<%= rankings_path %>" class="inline-flex items-center justify-center px-5 py-2.5 rounded text-sm font-medium border-2 border-purple-500 text-purple-500 hover:bg-purple-500 hover:text-white transition-all">View All Rankings</a>
+      <%= link_to "View All Rankings", rankings_path, class: "btn-outline" %>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <% @top_rankings.each_with_index do |restaurant, index| %>
-        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
-          <div class="relative h-52 overflow-hidden bg-gradient-to-br from-purple-500 to-purple-700">
-            <% if restaurant.image.present? %>
-              <img src="<%= restaurant.image %>" alt="<%= restaurant.name %>" class="w-full h-full object-cover hover:scale-105 transition-transform">
-            <% else %>
-              <div class="w-full h-full bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center text-white text-5xl"></div>
-            <% end %>
-            <span class="absolute top-2.5 left-2.5 py-2 px-3.5 rounded-full font-bold text-white <%= index == 0 ? 'bg-yellow-400 !text-gray-800' : index == 1 ? 'bg-gray-400 !text-gray-800' : 'bg-amber-700' %>"><%= index + 1 %></span>
-          </div>
-
-          <div class="p-5">
-            <h3 class="text-lg mb-2"><%= restaurant.name %></h3>
-            <p class="text-gray-600 text-sm mb-3"><%= restaurant.address %></p>
-            <div class="flex justify-between text-xs text-gray-600">
-              <span>✓ <%= restaurant.total_visits %> visits</span>
-              <span>👥 <%= restaurant.unique_visitors %> users</span>
+        <div class="ramen-card relative">
+          <span class="absolute top-4 left-4 px-2.5 py-0.5 rounded-full text-xs font-semibold text-white <%= %w[bg-yellow-500 bg-gray-400 bg-amber-600][index] %>">#<%= index + 1 %></span>
+          <%= render "restaurants/photo", restaurant: restaurant %>
+          <div class="p-4">
+            <h3 class="text-lg mb-1"><%= link_to restaurant.name, restaurant, class: "hover:underline" %></h3>
+            <p class="text-sm text-muted-foreground mb-3"><%= restaurant.address %></p>
+            <div class="flex justify-between text-sm">
+              <span>✓ <%= pluralize(restaurant.total_visits, "visit") %></span>
+              <span>👥 <%= pluralize(restaurant.unique_visitors, "user") %></span>
             </div>
           </div>
         </div>
@@ -60,38 +47,30 @@
 <% end %>
 
 <section>
-  <h2 class="text-3xl mb-5">🍜 Check In to a Restaurant</h2>
+  <div class="flex items-center justify-between gap-4 mb-6">
+    <h2 class="text-2xl">🍜 Check In to a Restaurant</h2>
+    <%= link_to "+ Add Restaurant", new_restaurant_path, class: "btn-primary" if logged_in? %>
+  </div>
 
-  <% if logged_in? %>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-10">
-      <% @restaurants.each do |restaurant| %>
-        <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
-          <div class="relative h-52 overflow-hidden bg-gradient-to-br from-purple-500 to-purple-700">
-            <% if restaurant.image.present? %>
-              <img src="<%= restaurant.image %>" alt="<%= restaurant.name %>" class="w-full h-full object-cover hover:scale-105 transition-transform">
-            <% else %>
-              <div class="w-full h-full bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center text-white text-5xl"></div>
-            <% end %>
-          </div>
-
-          <div class="p-5">
-            <h3 class="text-lg mb-2"><%= restaurant.name %></h3>
-            <p class="text-gray-600 text-sm mb-3"><%= restaurant.address %></p>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% @restaurants.each do |restaurant| %>
+      <div class="ramen-card">
+        <%= render "restaurants/photo", restaurant: restaurant %>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <h3 class="text-lg"><%= link_to restaurant.name, restaurant, class: "hover:underline" %></h3>
             <% if restaurant.cuisine.present? %>
-              <span class="inline-block bg-gray-100 px-2.5 py-1 rounded text-xs mb-3"><%= restaurant.cuisine %></span>
+              <span class="bg-secondary px-2.5 py-0.5 rounded-full text-xs font-semibold"><%= restaurant.cuisine %></span>
             <% end %>
-
-            <a href="<%= restaurant_path(restaurant) %>" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded text-sm font-medium bg-gradient-to-br from-purple-500 to-purple-700 text-white hover:-translate-y-0.5 hover:shadow-lg transition-all">
-              ✓ Check In
-            </a>
           </div>
+          <p class="text-sm text-muted-foreground mb-4">📍 <%= restaurant.address %></p>
+          <% if logged_in? %>
+            <%= render "visits/check_in", restaurant: restaurant %>
+          <% else %>
+            <%= link_to "Sign in to Check In", login_path, class: "btn-outline w-full" %>
+          <% end %>
         </div>
-      <% end %>
-    </div>
-  <% else %>
-    <div class="text-center py-10 bg-white rounded-lg">
-      <p class="text-gray-600 mb-4">Sign in to start tracking your ramen journey</p>
-      <a href="<%= login_path %>" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded text-sm font-medium bg-gradient-to-br from-purple-500 to-purple-700 text-white hover:-translate-y-0.5 hover:shadow-lg transition-all">Sign In</a>
-    </div>
-  <% end %>
+      </div>
+    <% end %>
+  </div>
 </section>

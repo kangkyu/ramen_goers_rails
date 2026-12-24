@@ -1,4 +1,4 @@
-# Ramen App - Rails Edition
+# Ramen Goers - Rails Edition
 
 A full-stack Ruby on Rails application for tracking ramen restaurant visits with Hotwire (Turbo + Stimulus).
 
@@ -7,14 +7,14 @@ A full-stack Ruby on Rails application for tracking ramen restaurant visits with
 - **Framework**: Ruby on Rails 8.1
 - **Database**: PostgreSQL
 - **Frontend**: ERB + Hotwire (Turbo + Stimulus)
-- **Authentication**: bcrypt + sessions (no Devise)
-- **Styling**: Custom CSS with responsive design
+- **Authentication**: Google sign-in (OmniAuth), or email and password (bcrypt)
+- **Styling**: Tailwind CSS
 - **Deployment**: Heroku
 
 ## Features
 
-- User authentication (signup/login)
-- Restaurant catalog browsing
+- Sign in with Google, or with email and password
+- Restaurant catalog; any signed-in user can add and edit restaurants
 - Check-in tracking with notes and dates
 - User visit history and statistics
 - Restaurant rankings by visit count
@@ -27,6 +27,13 @@ A full-stack Ruby on Rails application for tracking ramen restaurant visits with
 - Ruby 3.3.0+
 - PostgreSQL 12+
 - Bundler
+
+### Google sign-in (optional)
+
+Copy `.env.example` to `.env` and set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`
+from an OAuth client in the Google Cloud console. Add
+`http://localhost:3000/auth/google_oauth2/callback` as an authorized redirect URI.
+Without these, the Google button is hidden.
 
 ### Local Development
 
