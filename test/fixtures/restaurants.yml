@@ -3,6 +3,8 @@ ippudo:
   address: 1 Ramen St
   cuisine: Tonkotsu
   price_level: $$
+  website: https://ippudo.example.com
+  yelp_url: https://www.yelp.com/biz/ippudo
   opening_hours: ["Monday: Closed"]
 
 saimi:

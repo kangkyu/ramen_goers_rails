@@ -1,11 +1,11 @@
 source "https://rubygems.org"
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby "3.3.10"
+ruby "3.4.13"
 
-gem "rails", "~> 8.1.0"
+gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 gem "pg", "~> 1.5"
-gem "puma", "~> 6.0"
+gem "puma", "~> 7.2", ">= 7.2.3"
 gem "bootsnap", require: false
 gem "importmap-rails"
 gem "turbo-rails"
@@ -15,7 +15,8 @@ gem "redis", "~> 5.0"
 gem "bcrypt", "~> 3.1.7"
 gem "omniauth-google-oauth2"
 gem "omniauth-rails_csrf_protection"
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.0", ">= 2.0.3"
+gem "ruby-vips", "~> 2.2", require: false # needs the libvips system library; image_processing loads it when used
 gem "tailwindcss-rails"
 gem "aws-sdk-s3", require: false
 gem "dotenv-rails", groups: [:development, :test]

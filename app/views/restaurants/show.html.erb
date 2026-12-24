@@ -34,7 +34,7 @@
           <p>📞 <%= link_to @restaurant.phone, "tel:#{@restaurant.phone.gsub(/[^+0-9]/, "")}", class: "hover:underline" %></p>
         <% end %>
         <% if @restaurant.website.present? %>
-          <p>🌐 <%= link_to "Website", @restaurant.website, target: "_blank", rel: "noopener noreferrer", class: "text-primary hover:underline" %></p>
+          <p>🌐 <%= external_link "Website", @restaurant.website %></p>
         <% end %>
         <% if @restaurant.opening_hours.any? %>
           <div class="flex gap-1.5">
@@ -51,7 +51,7 @@
       <% if @restaurant.google_maps_url.present? || @restaurant.yelp_url.present? %>
         <div class="border-t border-border pt-4 flex flex-wrap gap-4">
           <% { "View on Google Maps" => @restaurant.google_maps_url, "View on Yelp" => @restaurant.yelp_url }.compact_blank.each do |label, url| %>
-            <%= link_to "#{label} ↗", url, target: "_blank", rel: "noopener noreferrer", class: "text-primary hover:underline" %>
+            <%= external_link "#{label} ↗", url %>
           <% end %>
         </div>
       <% end %>

@@ -24,7 +24,7 @@ A full-stack Ruby on Rails application for tracking ramen restaurant visits with
 
 ### Prerequisites
 
-- Ruby 3.3.0+
+- Ruby 3.4.13
 - PostgreSQL 12+
 - Bundler
 
