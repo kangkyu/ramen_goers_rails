@@ -15,7 +15,7 @@ gem "redis", "~> 5.0"
 gem "bcrypt", "~> 3.1.7"
 gem "omniauth-google-oauth2"
 gem "omniauth-rails_csrf_protection"
-gem "image_processing", "~> 2.0", ">= 2.0.3"
+gem "image_processing", "~> 2.3"
 gem "ruby-vips", "~> 2.2", require: false # needs the libvips system library; image_processing loads it when used
 gem "tailwindcss-rails"
 gem "google-cloud-storage", "~> 1.11", require: false
